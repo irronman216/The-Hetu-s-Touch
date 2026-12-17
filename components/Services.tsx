@@ -1,39 +1,12 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Clock } from "lucide-react";
 import { motion } from "framer-motion";
+import { SERVICES } from "@/lib/data";
+import { useBooking } from "./BookingProvider";
 
 export function Services() {
-  const services = [
-    {
-      title: "Press-ON Nail Set",
-      price: "₹450",
-      description: "Custom-made, reusable press-on nails for salon-quality looks at home.",
-      features: ["Custom designs", "Includes prep kit", "Reusable sets", "Easy application"],
-      popular: false,
-    },
-    {
-      title: "Gel Polish",
-      price: "₹300",
-      description: "Long-lasting, high-gloss gel polish in a wide array of premium colors.",
-      features: ["Cuticle care", "Nail shaping", "Gel application", "Lasts 2-3 weeks"],
-      popular: true,
-    },
-    {
-      title: "Nail Extension",
-      price: "₹600",
-      description: "Flawless, durable extensions to give your nails the perfect length and shape.",
-      features: ["Custom length", "Expert shaping", "Premium finish", "Lasts 3-4 weeks"],
-      popular: true,
-    },
-    {
-      title: "Toe Gel",
-      price: "₹250",
-      description: "Elegant gel application for your toes, perfect for any open-toe occasion.",
-      features: ["Cuticle care", "Toe nail shaping", "Gel application", "Lasts 4+ weeks"],
-      popular: false,
-    },
-  ];
+  const { openBooking } = useBooking();
 
   return (
     <section id="services" className="w-full py-20 bg-muted/30">
@@ -57,7 +30,7 @@ export function Services() {
         </motion.div>
         
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
-          {services.map((service, idx) => (
+          {SERVICES.map((service, idx) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 30 }}
@@ -79,8 +52,12 @@ export function Services() {
                 <h3 className="font-serif font-bold text-2xl">{service.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{service.description}</p>
               </div>
-              <div className="mb-6 pb-6 border-b border-border">
+              <div className="mb-6 pb-6 border-b border-border flex items-baseline justify-between gap-2">
                 <span className="text-4xl font-extrabold font-serif">{service.price}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                  <Clock className="h-3.5 w-3.5" />
+                  {service.duration}
+                </span>
               </div>
               <ul className="space-y-4 mb-8 flex-1">
                 {service.features.map((feature) => (
@@ -92,18 +69,17 @@ export function Services() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={`https://wa.me/918849300600?text=Hi Hetu, I'm interested in booking a ${service.title} appointment.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex h-12 items-center justify-center rounded-full font-bold transition-transform hover:scale-105 active:scale-95 w-full ${
+              <button
+                type="button"
+                onClick={() => openBooking({ service: service.title })}
+                className={`inline-flex h-12 items-center justify-center rounded-full font-bold transition-transform hover:scale-105 active:scale-95 w-full cursor-pointer ${
                   service.popular
                     ? "bg-primary text-primary-foreground"
                     : "bg-secondary/40 text-secondary-foreground hover:bg-secondary/60"
                 }`}
               >
                 Book Now
-              </a>
+              </button>
             </motion.div>
           ))}
         </div>

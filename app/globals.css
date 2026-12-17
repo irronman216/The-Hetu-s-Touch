@@ -45,14 +45,39 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(var(--border) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-image:
+      radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--primary) 7%, transparent), transparent 45%),
+      radial-gradient(circle at 85% 25%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 45%),
+      radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px;
   }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 .glass {

@@ -20,11 +20,11 @@ export function About() {
                 Meet <span className="text-primary">Hetu</span>
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Hi, I'm Hetu Prajapati, the founder and lead nail technician at The Hetu's Touch. My passion is transforming ordinary nails into extraordinary works of art. With years of experience and a keen eye for detail, I ensure every client leaves with nails they absolutely love.
+                Hi, I&apos;m Hetu Prajapati, the founder and lead nail technician at The Hetu&apos;s Touch. My passion is transforming ordinary nails into extraordinary works of art. With years of experience and a keen eye for detail, I ensure every client leaves with nails they absolutely love.
               </p>
               <div className="relative pl-6 py-2 border-l-4 border-secondary mt-8">
                 <p className="text-xl font-medium italic text-foreground/90 font-serif">
-                  "I don't just do nails; I craft confidence, one stunning set at a time."
+                  &ldquo;I don&apos;t just do nails; I craft confidence, one stunning set at a time.&rdquo;
                 </p>
               </div>
             </div>
