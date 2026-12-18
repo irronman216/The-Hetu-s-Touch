@@ -1,9 +1,11 @@
 "use client";
 
-import { Mail, Phone } from "lucide-react";
+import { Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import { motion, Variants } from "framer-motion";
+import { useBooking } from "./BookingProvider";
 
 export function Contact() {
+  const { openBooking } = useBooking();
   const container: Variants = {
     hidden: {},
     show: { transition: { staggerChildren: 0.15 } }
@@ -50,7 +52,7 @@ export function Contact() {
             className="flex flex-col items-center p-8 bg-card border border-border rounded-3xl hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all text-center group relative overflow-hidden"
           >
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform relative z-10">
-              <Phone className="h-7 w-7 text-primary" />
+              <MessageCircle className="h-7 w-7 text-primary" />
             </div>
             <h3 className="font-serif font-bold text-2xl mb-2 relative z-10">WhatsApp</h3>
             <p className="text-muted-foreground relative z-10">+91 88493 00600</p>
@@ -85,6 +87,33 @@ export function Contact() {
             <span className="mt-6 text-sm font-bold text-primary uppercase tracking-wider relative z-10">Send an email</span>
             <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 rounded-3xl" />
           </motion.a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-10 max-w-4xl mx-auto rounded-3xl bg-card border border-border p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6"
+        >
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-secondary/30 items-center justify-center text-secondary-foreground shrink-0">
+              <Clock className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="font-serif font-bold text-lg">By Appointment • Mon – Sun</h3>
+              <p className="text-sm text-muted-foreground">
+                10:00 AM – 8:00 PM · Custom press-on orders &amp; bridal bookings welcome
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => openBooking()}
+            className="shrink-0 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            Quick Book Now
+          </button>
         </motion.div>
       </div>
     </section>

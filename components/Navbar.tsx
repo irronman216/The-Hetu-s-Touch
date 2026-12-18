@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useBooking } from "./BookingProvider";
 
 export function Navbar() {
+  const { openBooking } = useBooking();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
@@ -22,6 +24,7 @@ export function Navbar() {
     { name: "Services", href: "#services" },
     { name: "Gallery", href: "#gallery" },
     { name: "About", href: "#about" },
+    { name: "FAQ", href: "#faq" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -35,7 +38,7 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           <Link href="#" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
             <span className="text-xl md:text-2xl font-bold tracking-tighter font-serif">
-              The Hetu's Touch
+              The Hetu&apos;s Touch
             </span>
           </Link>
           
@@ -53,14 +56,13 @@ export function Navbar() {
           
           <div className="flex items-center gap-2 md:gap-4">
             <ThemeToggle />
-            <a
-              href="https://wa.me/918849300600"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground shadow transition-transform hover:scale-105 active:scale-95"
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-foreground shadow transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             >
-              Book via WhatsApp
-            </a>
+              Book Appointment
+            </button>
             
             {/* Mobile Menu Toggle */}
             <button 
@@ -95,15 +97,16 @@ export function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <a
-                href="https://wa.me/918849300600"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow w-full mt-4"
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openBooking();
+                }}
+                className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow w-full mt-4 cursor-pointer"
               >
-                Book via WhatsApp
-              </a>
+                Book Appointment
+              </button>
             </nav>
           </motion.div>
         )}
